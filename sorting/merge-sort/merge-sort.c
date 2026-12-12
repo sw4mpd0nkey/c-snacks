@@ -2,7 +2,16 @@
 #include <stdio.h>
 #include <string.h>
 
+/*
+Merge Sort
 
+Merge sort is a divide and conquer sorting algorithm that works as follows:
+1. Divide the unsorted list into n sublists where each list has one element which
+   is considered sorted.
+2. Repeatedly merge the sublists to produce new sorted sublists until there is only 
+   the sorted total list remaining.
+
+*/
 
 void merge(int array[], int left, int middle, int right) {
     int temp1_idx = 0,
@@ -60,19 +69,25 @@ void merge_sort(int array[], int left, int right) {
     }
 }
 
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; ++i) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\n");
+}
+
 void main() {
     int array[] = {5,9,2,1, 15, 8, 21, 13};
     int array_size = sizeof(array) / sizeof(array[0]);
     printf("Array size: %d\n", array_size);
     printf("Array: ");
-    for (int i = 0; i < array_size; i++)
-        printf("%d ", array[i]);
+    printArray(array, array_size);
     printf("\n");
     printf("---------------------------------------\n");
     printf("Sorted: "); 
     merge_sort(array, 0, array_size - 1);
-    for (int i = 0; i < array_size; i++)
-        printf("%d ", array[i]);
+    printArray(array, array_size);
     printf("\n");
     printf("---------------------------------------\n");
 }
