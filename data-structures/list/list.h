@@ -9,31 +9,31 @@ typedef enum {
     FAILURE = -1,
 } return_t;
 
-typedef struct node {
+typedef struct {
     
     void* data;
-    struct node* next;
-    struct node* prev;
+    struct list_node_t* next;
+    struct list_node_t* prev;
 
 } list_node_t;
 
-typedef struct list {
+typedef struct {
     
     int size;
-    struct node* head;
-    struct node* tail;
+    struct list_node_t* head;
+    struct list_node_t* tail;
 
 } list_t;
 
 
-list* create_list();
-int destroy_list(list*);
-int clear_list(list*);
-int size_list(list*);
+list_t* create_list();
+int destroy_list(list_t*);
+int clear_list(list_t*);
+int size_list(list_t*);
 
-void* head_list(list*);
-void* tail_list(list*);
-int set_list(list*, int index, void* data);
-void* get_list(list*, int index);
+void* head_list(list_t*);
+void* tail_list(list_t*);
+int set_list(list_t*, int index, void* data);
+void* get_list(list_T*, int index);
 
 #endif
