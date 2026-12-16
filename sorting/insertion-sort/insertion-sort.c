@@ -36,14 +36,14 @@ void printArray(int arr[], int n) {
 
 void main() {
     
-    int arr[] = { 4, 15, 9, 2, 1, 3, 43, 66, 17, 23, 33, 31, 21 };
-    int array_size = sizeof(arr) / sizeof(arr[0]);
+    int array[] = { 4, 15, 9, 2, 1, 3, 43, 66, 17, 23, 33, 31, 21 };
+    int array_size = sizeof(array) / sizeof(array[0]);
     printf("Array size: %d\n", array_size);
     printf("Array: ");
     printArray(array, array_size);
     printf("\n");
     printf("---------------------------------------\n");
-    insertionSort(arr, n);
+    insertionSort(array, array_size);
     printf("Sorted: "); 
     printArray(array, array_size);
     printf("\n");
