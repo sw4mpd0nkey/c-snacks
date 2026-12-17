@@ -20,8 +20,8 @@ typedef struct {
 typedef struct {
     
     int size;
-    struct list_node_t* head;
-    struct list_node_t* tail;
+    list_node_t* head;
+    list_node_t* tail;
 
 } list_t;
 
@@ -34,6 +34,6 @@ int size_list(list_t*);
 void* head_list(list_t*);
 void* tail_list(list_t*);
 int set_list(list_t*, int index, void* data);
-void* get_list(list_T*, int index);
+void* get_list(list_t*, int index);
 
 #endif

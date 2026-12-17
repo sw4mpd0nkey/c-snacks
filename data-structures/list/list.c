@@ -4,32 +4,32 @@
 
 #include "list.h"
 
-struct list* create_list() {
+list_t* create_list() {
 
-    struct list* new_list = malloc(sizeof(list_t));
+    list_t* new_list = malloc(sizeof(list_t));
     if (new_list == NULL) {
         perror("Error initilizing new list");
         return NULL;
     }
 
-    new_list -> head = NULL;
-    new_list -> tail = NULL;
-    new_list -> size = 0;
+    new_list->head = NULL;
+    new_list->tail = NULL;
+    new_list->size = 0;
 
     return new_list;
 }
 
-int clear_list(struct list* list) {
+int clear_list(list_t* list) {
 
     if(list == NULL) {
         perror("List to clear is NULL!");
         return FAILURE;
     }
 
-    struct node* current = list->head;
+    list_node_t* current = list->head;
     while(current != NULL) {
-        struct node* to_free = current;
-        current = current->next;
+        list_node_t* to_free = (list_node_t*)current;
+        current = (list_node_t*)current->next;
         free(to_free);
     }
 
@@ -38,7 +38,7 @@ int clear_list(struct list* list) {
     list->size = 0;
 }
 
-int destroy_list(struct list* list) {
+int destroy_list(list_t* list) {
     if (list == NULL) {
         perror("List to destory is NULL!");
         return FAILURE;
@@ -50,7 +50,7 @@ int destroy_list(struct list* list) {
     return SUCCESS;
 }
 
-int size_list(struct list* list) {
+int size_list(list_t* list) {
     
     if (list == NULL) {
         perror("List is NULL for size function!");
@@ -60,7 +60,7 @@ int size_list(struct list* list) {
     return list->size;
 }
 
-void* head_list(struct list* list) {
+void* head_list(list_t* list) {
     
     if (list == NULL) {
         perror("List is NULL for front function!");
@@ -74,7 +74,7 @@ void* head_list(struct list* list) {
     return list->head->data;
 }
 
-void* tail_list(struct list* list) {
+void* tail_list(list_t* list) {
     
     if (list == NULL) {
         perror("List is NULL for front function!");
@@ -88,7 +88,7 @@ void* tail_list(struct list* list) {
     return list->tail->data;
 }
 
-int set_list(struct list* list, int index, void* data) {
+int set_list(list_t* list, int index, void* data) {
 
      if (list == NULL) {
         perror("List is NULL for front function!");
@@ -100,9 +100,9 @@ int set_list(struct list* list, int index, void* data) {
         return FAILURE;
     }
 
-    struct node * current = head_list(list);
+    list_node_t* current = head_list(list);
     for (int i = 0; i < index; i++) {
-        current = current->next;
+        current = (list_node_t*)current->next;
     }
     
     current->data = data;
@@ -110,7 +110,7 @@ int set_list(struct list* list, int index, void* data) {
     return SUCCESS;
 }
 
-void* get_list(struct list* list, int index) {
+void* get_list(list_t* list, int index) {
 
      if (list == NULL) {
         perror("List is NULL for front function!");
@@ -119,13 +119,17 @@ void* get_list(struct list* list, int index) {
 
      if (index < 0 || index > size_list(list)) {
         perror("set_list invalid index!");
-        return FAILURE;
+        return NULL;
     }
 
-    struct node * current = head_list(list);
+    list_node_t * current = head_list(list);
     for (int i = 0; i < index; i++) {
-        current = current->next;
+        current =(list_node_t*) current->next;
     }
     
     return current->data;
+}
+
+void main() {
+
 }
